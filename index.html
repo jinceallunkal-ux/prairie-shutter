@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prairie Shutter & Shade | Outdoor Living & Security Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2d5a3d;
+      --green-light: #3d7a54;
+      --green-dark: #1e3d2a;
+      --gold: #c9a84c;
+      --gold-light: #e0c06a;
+      --cream: #f8f5f0;
+      --white: #ffffff;
+      --gray-light: #f4f4f4;
+      --gray: #6b7280;
+      --gray-dark: #374151;
+      --text: #1f2937;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: var(--green-dark);
+      color: #d1fae5;
+      font-size: 0.82rem;
+      padding: 8px 0;
+    }
+    .top-bar .inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .top-bar a { color: #d1fae5; text-decoration: none; }
+    .top-bar a:hover { color: var(--gold-light); }
+    .top-bar .contact-links { display: flex; gap: 20px; }
+    .top-bar .contact-links span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 72px;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--green-dark); text-decoration: none;
+      display: flex; align-items: center; gap: 10px; line-height: 1.2;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--green);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 26px; height: 26px; fill: var(--white); }
+    .logo span { color: var(--green); }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--gray-dark); text-decoration: none;
+      padding: 8px 10px; border-radius: 4px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); background: #f0f7f2; }
+    .nav-links .cta-btn {
+      background: var(--gold); color: var(--green-dark);
+      padding: 9px 16px; border-radius: 6px; margin-left: 6px;
+      font-weight: 700; transition: background 0.2s;
+    }
+    .nav-links .cta-btn:hover { background: var(--gold-light); color: var(--green-dark); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, #4a8c60 100%);
+      min-height: 88vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.35) 0%, transparent 60%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+      display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold-light); padding: 6px 16px; border-radius: 40px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 800; color: var(--white); line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.85); line-height: 1.7;
+      margin-bottom: 36px; max-width: 540px;
+    }
+    .hero-markets {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .market-tag {
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white); padding: 5px 14px; border-radius: 4px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--green-dark);
+      padding: 14px 30px; border-radius: 6px; font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem; font-weight: 700; text-decoration: none; letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+      padding: 12px 28px; border-radius: 6px; font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem; font-weight: 600; text-decoration: none; letter-spacing: 0.05em;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+    /* Hero card */
+    .hero-card {
+      background: var(--white); border-radius: 16px;
+      padding: 36px 32px; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .hero-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--green-dark);
+      margin-bottom: 20px; text-align: center;
+    }
+    .contact-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .contact-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: #f0f7f2; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; }
+    .contact-detail p { font-size: 0.82rem; color: var(--gray); margin: 0; }
+    .contact-detail strong { display: block; font-size: 0.95rem; color: var(--green-dark); }
+    .contact-detail a { color: var(--green); text-decoration: none; }
+    .contact-detail a:hover { text-decoration: underline; }
+    .card-divider { border: none; border-top: 1px solid #e5e7eb; margin: 20px 0; }
+    .hours-grid { display: grid; gap: 6px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.83rem; }
+    .hours-row .day { color: var(--gray); }
+    .hours-row .time { color: var(--green-dark); font-weight: 600; }
+    .card-note { font-size: 0.75rem; color: var(--gray); margin-top: 12px; font-style: italic; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--green-dark); padding: 32px 0;
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    }
+    .stat { text-align: center; padding: 16px; border-right: 1px solid rgba(255,255,255,0.1); }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem; font-weight: 800; color: var(--gold-light);
+    }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800;
+      color: var(--green-dark); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { font-size: 1rem; color: var(--gray); max-width: 600px; line-height: 1.7; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-placeholder {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      border-radius: 16px; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-img-placeholder::after {
+      content: '';
+      position: absolute; bottom: -20px; right: -20px;
+      width: 120px; height: 120px;
+      background: var(--gold); border-radius: 50%; opacity: 0.15;
+    }
+    .about-img-placeholder svg { width: 80px; height: 80px; fill: rgba(255,255,255,0.4); }
+    .since-badge {
+      position: absolute; bottom: -20px; left: -20px;
+      background: var(--gold); color: var(--green-dark);
+      border-radius: 14px; padding: 20px 24px;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .since-badge .year { font-size: 2rem; font-weight: 800; display: block; line-height: 1; }
+    .since-badge .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .about-text .section-sub { max-width: 100%; margin-bottom: 28px; }
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .pillar {
+      display: flex; align-items: flex-start; gap: 10px; padding: 16px;
+      background: var(--gray-light); border-radius: 10px;
+    }
+    .pillar-icon {
+      width: 34px; height: 34px; background: var(--green);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pillar-icon svg { width: 18px; height: 18px; fill: white; }
+    .pillar h4 { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--green-dark); }
+    .pillar p { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--cream); }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+    .product-card {
+      background: var(--white); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+    .product-card-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-card-img svg { width: 60px; height: 60px; opacity: 0.8; }
+    .product-card:nth-child(1) .product-card-img { background: linear-gradient(135deg, #1e3d2a, #2d5a3d); }
+    .product-card:nth-child(2) .product-card-img { background: linear-gradient(135deg, #3b5c8a, #4a7ab5); }
+    .product-card:nth-child(3) .product-card-img { background: linear-gradient(135deg, #6b4226, #9a6240); }
+    .product-card:nth-child(4) .product-card-img { background: linear-gradient(135deg, #1a4a5c, #2a7a8a); }
+    .product-card:nth-child(5) .product-card-img { background: linear-gradient(135deg, #5c3a1e, #8a5a30); }
+    .product-card:nth-child(6) .product-card-img { background: linear-gradient(135deg, #2e2e4a, #4a4a7a); }
+    .product-card-body { padding: 22px; }
+    .product-card-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px;
+    }
+    .product-card-body p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+    .custom-badge {
+      display: inline-block;
+      background: #f0f7f2; color: var(--green);
+      font-size: 0.7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      margin-top: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section { background: var(--green-dark); }
+    .testimonial-section .section-title { color: var(--white); }
+    .testimonial-section .section-label { color: var(--gold-light); }
+    .testimonial-section .section-sub { color: rgba(255,255,255,0.7); }
+    .testimonial-card {
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px; padding: 40px 42px; margin-top: 48px;
+      max-width: 720px;
+    }
+    .stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .star { color: var(--gold-light); font-size: 1.2rem; }
+    .testimonial-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.2); color: var(--gold-light);
+      border: 1px solid rgba(201,168,76,0.4);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .testimonial-quote {
+      font-size: 1.08rem; color: rgba(255,255,255,0.9);
+      line-height: 1.75; font-style: italic; margin-bottom: 24px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--green-dark); font-size: 1rem;
+    }
+    .author-name { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--white); }
+    .author-loc { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+    /* ── CTA CARDS ── */
+    .cta-section { background: var(--gray-light); }
+    .cta-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+    .cta-card {
+      background: var(--white); border-radius: 14px; padding: 36px 30px;
+      text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+    .cta-card-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+    }
+    .cta-card:nth-child(1) .cta-card-icon { background: #e8f5ec; }
+    .cta-card:nth-child(2) .cta-card-icon { background: #e8f0f8; }
+    .cta-card:nth-child(3) .cta-card-icon { background: #f5f0e8; }
+    .cta-card-icon svg { width: 28px; height: 28px; }
+    .cta-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px;
+    }
+    .cta-card p { font-size: 0.87rem; color: var(--gray); line-height: 1.6; margin-bottom: 22px; }
+    .btn-green {
+      display: inline-block;
+      background: var(--green); color: var(--white);
+      padding: 10px 24px; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+    .btn-green:hover { background: var(--green-light); }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      padding: 80px 0; text-align: center;
+    }
+    .bottom-cta h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .bottom-cta p { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
+
+    /* ── FOOTER ── */
+    footer { background: #0f2318; color: rgba(255,255,255,0.75); padding: 60px 0 0; }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand .logo { margin-bottom: 16px; color: var(--white); }
+    .footer-brand .logo span { color: var(--gold-light); }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+    .footer h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+    .footer ul { list-style: none; display: grid; gap: 8px; }
+    .footer ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    .footer ul a:hover { color: var(--gold-light); }
+    .footer-contact { font-size: 0.87rem; line-height: 1.9; color: rgba(255,255,255,0.65); }
+    .footer-contact a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .footer-contact a:hover { color: var(--gold-light); }
+    .footer-contact strong { color: rgba(255,255,255,0.9); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 50px; padding: 20px 24px; text-align: center;
+      font-size: 0.78rem; color: rgba(255,255,255,0.4);
+      max-width: 1200px; margin-left: auto; margin-right: auto;
+    }
+    /* global footer bottom */
+    .footer-bottom-global {
+      background: #0f2318;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 24px; text-align: center;
+      font-size: 0.78rem; color: rgba(255,255,255,0.4);
+    }
+
+    /* ── SERVICE AREA ── */
+    .area-list { display: flex; flex-direction: column; gap: 6px; }
+    .area-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; }
+    .area-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; max-width: 660px; }
+      .hero-card { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { display: none; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-cards { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .top-bar .inner { justify-content: center; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.1); padding: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links .cta-btn { margin-left: 0; }
+      .hamburger { display: flex; }
+      .hero { min-height: auto; }
+      .hero-content { padding: 60px 24px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .cta-cards { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="inner">
+      <div class="contact-links">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 2.84l3-.02a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.55-.55a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          <a href="tel:2046940940">204-694-0940</a>
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a>
+        </span>
+      </div>
+      <span>Manitoba's Trusted Outdoor Living Experts Since 2009</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        Prairie <span>Shutter</span> &amp; Shade
+      </a>
+      <button class="hamburger" onclick="this.parentElement.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html" class="cta-btn">Plan My Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Over 10 Years of Excellence
+        </div>
+        <h1>Let's Discuss<br/>Your <em>Requirement</em></h1>
+        <p class="hero-sub">Providing Manitoba with innovative outdoor living and security solutions — custom crafted for your home, business, cottage, or condo.</p>
+        <div class="hero-markets">
+          <span class="market-tag">Home</span>
+          <span class="market-tag">Business</span>
+          <span class="market-tag">Cottage</span>
+          <span class="market-tag">Condo</span>
+        </div>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Plan My Next Project</a>
+          <a href="#solutions" class="btn-outline">View Solutions</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Get In Touch</h3>
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 2.84l3-.02a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.55-.55a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          </div>
+          <div>
+            <p>Phone</p>
+            <strong><a href="tel:2046940940">204-694-0940</a></strong>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <p>Email</p>
+            <strong><a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a></strong>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p>Location</p>
+            <strong>Winnipeg, MB</strong>
+          </div>
+        </div>
+        <hr class="card-divider" />
+        <div class="hours-grid">
+          <div class="hours-row"><span class="day">Mon – Fri</span><span class="time">8:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">By Appointment</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time">Closed</span></div>
+        </div>
+        <p class="card-note">Office Hours Are by Appointment Only</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2009</div>
+        <div class="stat-label">Serving Since</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Custom-Made Products</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">MB &amp; ON</div>
+        <div class="stat-label">Service Coverage</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-img-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="since-badge">
+            <span class="year">2009</span>
+            <span class="label">Est.</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="section-label">About Prairie Shutter &amp; Shade</span>
+          <h2 class="section-title">Providing Manitoba with Outdoor Living &amp; Security Solutions</h2>
+          <p class="section-sub">Prairie Shutter &amp; Shade is a family-owned and operated company, providing Northwest Ontario and Manitoba with outdoor living and security solutions since 2009. We believe in service and dependability — we combine service, quality and craftsmanship with exceptional value to provide you with innovative and affordable products.</p>
+          <p class="section-sub" style="margin-top:14px;">We only use the best materials available to ensure consistent and reliable quality and value in every project, and ultimately, our dedication to delivering only high-quality products has positioned us as leaders in the industry.</p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h4>Quality Materials</h4>
+                <p>Only the best materials for lasting value</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h4>Family Owned</h4>
+                <p>Personal service you can trust</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <div>
+                <h4>Industry-Leading Warranty</h4>
+                <p>Confidence in every installation</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <h4>Experienced Team</h4>
+                <p>Knowledgeable professionals ready to help</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="solutions" class="products-section">
+    <div class="section-inner">
+      <span class="section-label">Our Solutions</span>
+      <h2 class="section-title">Unique &amp; Innovative Products</h2>
+      <p class="section-sub">Our outdoor living and security solutions are designed for homes, cottages, schools, businesses and specialty projects. All of our innovative products are custom made to your space.</p>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-card-img">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </div>
+          <div class="product-card-body">
+            <h3>Exterior Shades &amp; Awnings</h3>
+            <p>Keep the heat out and protect your deck from the sun. Custom-fit motorized and manual shading solutions for any exposure.</p>
+            <span class="custom-badge">Custom Made</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-card-img">
+            <svg viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div class="product-card-body">
+            <h3>Shutters &amp; Security Screens</h3>
+            <p>Protect your retail storefront or home with durable security shutters and screens designed for Manitoba winters.</p>
+            <span class="custom-badge">Custom Made</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-card-img">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div class="product-card-body">
+            <h3>Pergolas &amp; Shelters</h3>
+            <p>Extend your outdoor season with rain-protecting patio shelters and stylish pergola enclosures.</p>
+            <span class="custom-badge">Custom Made</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-card-img">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 22V2M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          </div>
+          <div class="product-card-body">
+            <h3>Bug &amp; Solar Screens</h3>
+            <p>Enjoy the outdoors without the insects. Our screens keep bugs out while still letting in fresh air and light.</p>
+            <span class="custom-badge">Custom Made</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-card-img">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="product-card-body">
+            <h3>Commercial Solutions</h3>
+            <p>Storefront security, commercial canopies and shade systems tailored to business and retail environments.</p>
+            <span class="custom-badge">Custom Made</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-card-img">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="product-card-body">
+            <h3>Specialty Projects</h3>
+            <p>Schools, condos, cottages and unique installations — we work closely with you to deliver a solution that fits your space perfectly.</p>
+            <span class="custom-badge">Custom Made</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonial-section">
+    <div class="section-inner">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">See What Our Customers Have to Say</h2>
+      <p class="section-sub">We're proud of the relationships we build and the results we deliver. Hear directly from our happy customers.</p>
+      <div class="testimonial-card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testimonial-tag">Excellent Job</span>
+        <blockquote class="testimonial-quote">
+          "Our house has a lot of windows on both the East and West sides, which is great for light, but makes for a good greenhouse in summer. In 2019 Prairie Shutter and Shade installed some large shades on both sides of the house. They do a great job of keeping out the heat — much better than blinds on the interior. They also look really good. The company did an excellent job of installing them as we wanted, and has followed up to ensure that we have not experienced any problems."
+        </blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">T</div>
+          <div>
+            <div class="author-name">Tim B.</div>
+            <div class="author-loc">Winnipeg, MB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA CARDS -->
+  <section id="gallery" class="cta-section">
+    <div class="section-inner">
+      <span class="section-label">Explore More</span>
+      <h2 class="section-title">Outdoor Living &amp; Security Solutions</h2>
+      <div class="cta-cards">
+        <div class="cta-card">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Solutions</h3>
+          <p>See our full line of shade, screen, shelter and security solutions — all custom made to your space with industry-leading warranties.</p>
+          <a href="#solutions" class="btn-green">Browse Solutions</a>
+        </div>
+        <div class="cta-card">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3b5c8a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <h3>Browse Our Projects</h3>
+          <p>Take a look at some of our previous successful projects and see what inspires you for your home, cottage or business.</p>
+          <a href="gallery.html" class="btn-green">View Gallery</a>
+        </div>
+        <div class="cta-card">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a5a30" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3>Have More Questions?</h3>
+          <p>We've taken the liberty to answer some of the most frequently asked questions about our products and installation process.</p>
+          <a href="#contact" class="btn-green">Get Answers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <div style="max-width:700px;margin:0 auto;padding:0 24px;">
+      <h2>Ready to Plan Your Next Project?</h2>
+      <p>Experienced and knowledgeable, our team is ready to listen to your requirements and provide you with service beyond your expectations.</p>
+      <a href="#contact" class="btn-primary">Contact Us Today</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Prairie <span>Shutter</span> &amp; Shade</a>
+        <p>A family-owned and operated company providing Manitoba and Northwest Ontario with outdoor living and security solutions since 2009. We believe in service, quality and dependability.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#gallery">Project Gallery</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Hours</h4>
+        <div class="footer-contact">
+          <strong>Winnipeg, MB</strong><br/>
+          <a href="tel:2046940940">204-694-0940</a><br/>
+          <a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a><br/><br/>
+          <strong>Hours</strong><br/>
+          Mon – Fri: 8:00 AM – 6:00 PM<br/>
+          Saturday: By Appointment<br/>
+          Sunday: Closed<br/>
+          <small style="color:rgba(255,255,255,0.4);font-size:0.75rem;">Office Hours by Appointment Only</small>
+        </div>
+      </div>
+      <div>
+        <h4>Service Area</h4>
+        <div class="area-list">
+          <div class="area-item"><div class="area-dot"></div><span>Winnipeg &amp; surrounding area<br/><small style="color:rgba(255,255,255,0.4);">East St Paul, Headingley, LaSalle</small></span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Portage la Prairie</span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Selkirk &amp; Steinbach</span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Brandon, MB</span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Kenora &amp; Lake of the Woods, ON</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom" style="max-width:1200px;margin:40px auto 0;padding:20px 24px;border-top:1px solid rgba(255,255,255,0.1);text-align:center;">
+      &copy; 2024 Prairie Shutter &amp; Shade. All rights reserved. Winnipeg, MB.
+    </div>
+  </footer>
+
+  <script src="chatbot.js"></script>
+</body>
+</html>

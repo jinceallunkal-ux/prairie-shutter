@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions | Prairie Shutter & Shade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #2d5a3d; --green-light: #3d7a54; --green-dark: #1e3d2a;
+      --gold: #c9a84c; --gold-light: #e0c06a; --cream: #f8f5f0;
+      --white: #ffffff; --gray-light: #f4f4f4; --gray: #6b7280;
+      --gray-dark: #374151; --text: #1f2937;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    /* TOP BAR */
+    .top-bar { background: var(--green-dark); color: #d1fae5; font-size: 0.82rem; padding: 8px 0; }
+    .top-bar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .top-bar a { color: #d1fae5; text-decoration: none; }
+    .top-bar a:hover { color: var(--gold-light); }
+    .top-bar .contact-links { display: flex; gap: 20px; }
+    .top-bar .contact-links span { display: flex; align-items: center; gap: 6px; }
+
+    /* NAV */
+    nav { background: var(--white); box-shadow: 0 2px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .logo { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--green-dark); text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.2; }
+    .logo-icon { width: 42px; height: 42px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .logo-icon svg { width: 26px; height: 26px; fill: var(--white); }
+    .logo span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--gray-dark); text-decoration: none; padding: 8px 10px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s, background 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); background: #f0f7f2; }
+    .nav-links .cta-btn { background: var(--gold); color: var(--green-dark); padding: 9px 16px; border-radius: 6px; margin-left: 6px; font-weight: 700; transition: background 0.2s; }
+    .nav-links .cta-btn:hover { background: var(--gold-light); color: var(--green-dark); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); border-radius: 2px; }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #4a8c60 100%); padding: 70px 24px; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .page-hero .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; font-size: 0.8rem; color: rgba(255,255,255,0.65); position: relative; }
+    .page-hero .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .page-hero .breadcrumb a:hover { color: var(--gold-light); }
+    .page-hero .breadcrumb span { color: var(--gold-light); }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--white); position: relative; margin-bottom: 14px; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.8); max-width: 680px; margin: 0 auto; line-height: 1.7; position: relative; }
+
+    /* SHARED */
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+    .section-title { font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; color: var(--green-dark); line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--gray); line-height: 1.75; }
+    .btn-primary { display: inline-block; background: var(--gold); color: var(--green-dark); padding: 13px 28px; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 700; text-decoration: none; letter-spacing: 0.05em; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-green { display: inline-block; background: var(--green); color: var(--white); padding: 13px 28px; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 700; text-decoration: none; letter-spacing: 0.05em; transition: background 0.2s; }
+    .btn-green:hover { background: var(--green-light); }
+
+    /* INTRO STRIP */
+    .intro-strip { background: var(--cream); padding: 60px 0; }
+    .intro-strip p { font-size: 1.05rem; color: var(--gray-dark); line-height: 1.8; max-width: 900px; }
+
+    /* TAB NAV */
+    .tab-nav-wrap { background: var(--white); border-bottom: 2px solid #e5e7eb; position: sticky; top: 72px; z-index: 900; }
+    .tab-nav { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; overflow-x: auto; }
+    .tab-btn {
+      font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 18px 24px; border: none; background: none; cursor: pointer;
+      color: var(--gray); border-bottom: 3px solid transparent; margin-bottom: -2px;
+      white-space: nowrap; transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { color: var(--green); }
+    .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+    /* TAB PANELS */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* SECTION PADDING */
+    .sol-section { padding: 80px 0; }
+    .sol-section.alt { background: var(--cream); }
+
+    /* FEATURE ICONS GRID */
+    .features-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin: 44px 0; }
+    .feature-item { text-align: center; }
+    .feat-icon { width: 60px; height: 60px; border-radius: 16px; background: #f0f7f2; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .feat-icon svg { width: 26px; height: 26px; stroke: var(--green); fill: none; stroke-width: 2; }
+    .feature-item h4 { font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+    .feature-item p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+    /* PRODUCT RANGE */
+    .product-range-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--green-dark); margin: 50px 0 24px; padding-top: 40px; border-top: 2px solid #e5e7eb; }
+    .product-range-sub { font-size: 0.9rem; color: var(--gray); margin-bottom: 28px; line-height: 1.65; }
+    .products-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .product-tile {
+      background: var(--white); border: 2px solid #e5e7eb; border-radius: 14px;
+      padding: 24px 16px; text-align: center;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .product-tile:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(45,90,61,0.1); }
+    .product-tile-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .product-tile-icon svg { width: 26px; height: 26px; }
+    .product-tile h4 { font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--green-dark); line-height: 1.3; }
+
+    /* SECURITY EXTRAS */
+    .considerations { background: #f0f7f2; border-radius: 16px; padding: 36px 32px; margin: 40px 0; }
+    .considerations h3 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--green-dark); margin-bottom: 20px; }
+    .consideration-list { display: grid; gap: 14px; }
+    .consideration-item { display: flex; gap: 14px; align-items: flex-start; }
+    .c-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+    .consideration-item p { font-size: 0.9rem; color: var(--gray-dark); line-height: 1.6; }
+    .consideration-item strong { color: var(--green-dark); }
+
+    /* SECURITY PRODUCT CARDS (full description) */
+    .security-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+    .security-card { background: var(--white); border: 2px solid #e5e7eb; border-radius: 14px; padding: 28px 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .security-card:hover { border-color: var(--green); box-shadow: 0 4px 20px rgba(45,90,61,0.1); }
+    .security-card-icon { width: 48px; height: 48px; border-radius: 12px; background: #f0f7f2; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .security-card-icon svg { width: 24px; height: 24px; stroke: var(--green); fill: none; stroke-width: 2; }
+    .security-card h4 { font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .security-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.65; }
+
+    /* SEEK EXPERTISE CTA */
+    .seek-cta { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); padding: 80px 0; text-align: center; }
+    .seek-cta h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; color: var(--white); margin-bottom: 14px; }
+    .seek-cta p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 32px; }
+
+    /* FOOTER */
+    footer { background: #0f2318; color: rgba(255,255,255,0.75); padding: 60px 0 0; }
+    .footer-grid { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand .logo { margin-bottom: 16px; color: var(--white); }
+    .footer-brand .logo span { color: var(--gold-light); }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+    footer h4 { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--gold-light); }
+    .footer-contact { font-size: 0.87rem; line-height: 1.9; color: rgba(255,255,255,0.65); }
+    .footer-contact a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .footer-contact a:hover { color: var(--gold-light); }
+    .footer-contact strong { color: rgba(255,255,255,0.9); }
+    .area-list { display: flex; flex-direction: column; gap: 6px; }
+    .area-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; }
+    .area-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding: 20px 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .security-products { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .top-bar .inner { justify-content: center; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.1); padding: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links .cta-btn { margin-left: 0; }
+      .hamburger { display: flex; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .security-products { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 14px 16px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="inner">
+      <div class="contact-links">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 2.84l3-.02a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.55-.55a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+          <a href="tel:2046940940">204-694-0940</a>
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a>
+        </span>
+      </div>
+      <span>Manitoba's Trusted Outdoor Living Experts Since 2009</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        Prairie <span>Shutter</span> &amp; Shade
+      </a>
+      <button class="hamburger" onclick="this.parentElement.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="solutions.html" class="active">Solutions</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html" class="cta-btn">Plan My Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Solutions</span>
+    </div>
+    <h1>Our Solutions</h1>
+    <p>Outdoor living and storefront security solutions in Winnipeg, Manitoba, and Northwest Ontario — shade, screen, shelter, and security products custom-made for your space.</p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-strip">
+    <div class="section-inner">
+      <p>Prairie Shutter &amp; Shade represents North America's leading manufacturers of outdoor living, shade, and physical security products. Our diverse product line provides the perfect solution for any project — whether you are renovating an existing space, planning an addition, or building new. Let our team help pick the product that's right for you.</p>
+    </div>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav-wrap">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('shade', this)">Shade Solutions</button>
+      <button class="tab-btn" onclick="switchTab('screen', this)">Screen Solutions</button>
+      <button class="tab-btn" onclick="switchTab('shelter', this)">Shelter Solutions</button>
+      <button class="tab-btn" onclick="switchTab('security', this)">Security Solutions</button>
+    </div>
+  </div>
+
+  <!-- ══ SHADE TAB ══ -->
+  <div id="tab-shade" class="tab-panel active">
+    <div class="sol-section">
+      <div class="section-inner">
+        <span class="section-label">Shade Solutions in Manitoba</span>
+        <h2 class="section-title">Shade Solutions</h2>
+        <p class="section-sub" style="max-width:800px;">We provide necessary shade products to homes, cottages, schools, businesses, and specialty projects. Contact us today to discuss your shade solution requirements with our experienced and knowledgeable team.</p>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+            <h4>Shade &amp; Privacy</h4>
+            <p>Wide range of colours and materials to shade you from the heat and provide privacy.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></div>
+            <h4>Wind Resistant</h4>
+            <p>A variety of wind-resistant shade products to help you enjoy your space in comfort.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h4>Preserve Your View</h4>
+            <p>Enjoy shade, comfort and privacy without compromising your view.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+            <h4>Convenient Operation</h4>
+            <p>Control your environment with manual operation or the convenience of motorization.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <h4>Quality Assurance</h4>
+            <p>All products tested and inspected to ensure they meet your requirements.</p>
+          </div>
+        </div>
+
+        <p class="product-range-title">See Our Product Range</p>
+        <p class="product-range-sub">The following products offer practical and durable solutions for shading, shelter, and outdoor comfort, suitable for both residential and commercial spaces:</p>
+        <div class="products-grid">
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f5ec;"><svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+            <h4>Awnings</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f0f8;"><svg viewBox="0 0 24 24" fill="none" stroke="#3b5c8a" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/><path d="M20 3v12"/></svg></div>
+            <h4>Retractable Canopies</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#fef3e2;"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+            <h4>Drop Shades</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#f3e8f5;"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3d8a" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <h4>Pergolas</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f5ec;"><svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg></div>
+            <h4>Pergola Awnings</h4>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn-green">Reach Out to Discuss Your Requirements</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN TAB ══ -->
+  <div id="tab-screen" class="tab-panel">
+    <div class="sol-section">
+      <div class="section-inner">
+        <span class="section-label">Screen Solutions in Manitoba</span>
+        <h2 class="section-title">Screen Solutions</h2>
+        <p class="section-sub" style="max-width:800px;">We offer our services to residential and commercial property owners. Our team is experienced, knowledgeable and will help you with any screen requirements you may need. Contact us today for a consultation.</p>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+            <h4>Insect Protection</h4>
+            <p>High-quality screen solutions keep bugs out so you can enjoy your outdoor space.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></div>
+            <h4>Wind-Resistant</h4>
+            <p>A variety of wind-resistant screens to help you enjoy your patio in comfort.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h4>Preserve Your View</h4>
+            <p>Enjoy a bug-free outdoor space without compromising your view.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+            <h4>Convenient Operation</h4>
+            <p>Take control of your environment with manual operation or motorization.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <h4>Quality Assurance</h4>
+            <p>All products tested and inspected to ensure they meet your requirements.</p>
+          </div>
+        </div>
+
+        <p class="product-range-title">See Our Product Range</p>
+        <p class="product-range-sub">The following screen solutions provide protection, comfort, and flexibility for residential and commercial outdoor spaces, while maintaining visibility and airflow:</p>
+        <div class="products-grid">
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f5ec;"><svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+            <h4>Retractable Screens</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f0f8;"><svg viewBox="0 0 24 24" fill="none" stroke="#3b5c8a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg></div>
+            <h4>Fixed Screens &amp; Screen Rooms</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#fef3e2;"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div>
+            <h4>Garage Screens</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#f3e8f5;"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3d8a" stroke-width="2"><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/><path d="M3 8h18M3 16h18"/></svg></div>
+            <h4>Sliding Screens</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f5ec;"><svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18M16 3v18"/></svg></div>
+            <h4>Stacking Windows</h4>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn-green">Find the Right Solution for Your Property</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SHELTER TAB ══ -->
+  <div id="tab-shelter" class="tab-panel">
+    <div class="sol-section">
+      <div class="section-inner">
+        <span class="section-label">Shelter Solutions in Manitoba</span>
+        <h2 class="section-title">Shelter Solutions</h2>
+        <p class="section-sub" style="max-width:800px;">Our knowledgeable and experienced team can help you decide the kind of shelter options that are right for your home, office or other commercial property. Contact us today for more information.</p>
+
+        <div class="features-grid" style="grid-template-columns:repeat(5,1fr);">
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></div>
+            <h4>Shade &amp; Privacy</h4>
+            <p>Wide range of colours and materials that shade you from the heat and provide privacy.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="12" y1="4" x2="12" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/></svg></div>
+            <h4>Rain Coverage</h4>
+            <p>Rainproof shelter solutions so you can enjoy a barbecue even on the wettest of days.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></div>
+            <h4>Wind Resistant</h4>
+            <p>Shelter solutions wind-resistant enough to help you enjoy your patio in comfort.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+            <h4>Convenient Operation</h4>
+            <p>Complete control of your environment through manual or motorized operation.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <h4>Quality Assurance</h4>
+            <p>Products tested and thoroughly inspected to ensure they meet your requirements.</p>
+          </div>
+        </div>
+
+        <p class="product-range-title">See Our Product Range</p>
+        <p class="product-range-sub">The following products provide versatile solutions for shading, shelter, and comfort, suitable for both residential and commercial spaces in Manitoba:</p>
+        <div class="products-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f5ec;"><svg viewBox="0 0 24 24" fill="none" stroke="#2d5a3d" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M7 22V12h10v10"/><path d="M3 9h18"/></svg></div>
+            <h4>Louvered Roofs</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#e8f0f8;"><svg viewBox="0 0 24 24" fill="none" stroke="#3b5c8a" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <h4>Patio &amp; Deck Covers</h4>
+          </div>
+          <div class="product-tile">
+            <div class="product-tile-icon" style="background:#fef3e2;"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <h4>Sunrooms</h4>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn-green">Schedule a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECURITY TAB ══ -->
+  <div id="tab-security" class="tab-panel">
+    <div class="sol-section">
+      <div class="section-inner">
+        <span class="section-label">Storefront Security Solutions in Winnipeg</span>
+        <h2 class="section-title">Security Solutions</h2>
+        <p class="section-sub" style="max-width:800px;">Prairie Shutter &amp; Shade provides comprehensive storefront security solutions in Winnipeg, tailored to meet the needs of your business. Our team works with property owners to assess risks and recommend products that provide reliable protection while maintaining accessibility and aesthetics.</p>
+
+        <div class="features-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:0;">
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h4>Security &amp; Peace of Mind</h4>
+            <p>Protect against break-ins, vandalism and theft with our high-quality security solutions.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+            <h4>Convenient Operation</h4>
+            <p>Many solutions available with manual operation or the convenience of motorization.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <h4>Quality Assurance</h4>
+            <p>We thoroughly test and inspect all products to ensure they meet your security requirements.</p>
+          </div>
+          <div class="feature-item">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <h4>Customised Solutions</h4>
+            <p>Security solutions matched to your property's layout and style with customised colours and finishes.</p>
+          </div>
+        </div>
+
+        <div class="considerations" style="margin-top:44px;">
+          <h3>Key Considerations When Selecting Security Solutions</h3>
+          <div class="consideration-list">
+            <div class="consideration-item">
+              <div class="c-dot"></div>
+              <p><strong>Location requirements:</strong> Properties on high-traffic streets may need more robust barriers compared to offices in quieter areas.</p>
+            </div>
+            <div class="consideration-item">
+              <div class="c-dot"></div>
+              <p><strong>Accessibility needs:</strong> Businesses that operate extended hours often benefit from solutions with quick manual or motorized operation.</p>
+            </div>
+            <div class="consideration-item">
+              <div class="c-dot"></div>
+              <p><strong>Aesthetic preferences:</strong> Security products can be matched to complement storefront architecture without disrupting visual appeal.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="product-range-title">See Our Product Range</p>
+        <p class="product-range-sub">The following security products provide effective protection for storefronts in Winnipeg, combining safety, durability, and functional design:</p>
+        <div class="security-products">
+          <div class="security-card">
+            <div class="security-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+            <h4>Roll Shutters</h4>
+            <p>Heavy-duty metal shutters providing a strong visual deterrent and physical barrier against break-ins. Available in a variety of colors and styles to complement your storefront's aesthetics.</p>
+          </div>
+          <div class="security-card">
+            <div class="security-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <h4>Folding Security Gates</h4>
+            <p>A more open yet secure option for your storefront. Ideal for high-traffic areas and can be easily opened and closed for customer access.</p>
+          </div>
+          <div class="security-card">
+            <div class="security-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg></div>
+            <h4>Security Grilles</h4>
+            <p>Decorative metal grilles that add a stylish touch to your storefront while providing a strong layer of security. Available in a variety of designs, customizable to fit your specific needs.</p>
+          </div>
+          <div class="security-card">
+            <div class="security-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
+            <h4>Window Bars</h4>
+            <p>A classic and effective way to deter smash-and-grab thefts. Available in a variety of styles and materials to match your storefront's design.</p>
+          </div>
+          <div class="security-card">
+            <div class="security-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <h4>Fire Shutters</h4>
+            <p>An extra layer of protection in case of a fire. Fire shutters help contain the blaze and protect your property from damage — an essential addition to any storefront security plan.</p>
+          </div>
+        </div>
+        <div style="margin-top:36px;padding:24px;background:#f0f7f2;border-radius:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+          <div>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:700;color:var(--green-dark);margin-bottom:4px;">Free Consultation Available</p>
+            <p style="font-size:0.87rem;color:var(--gray);">We offer a free consultation to discuss your specific needs and recommend the best security option for your storefront.</p>
+          </div>
+          <a href="#contact" class="btn-green" style="white-space:nowrap;">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEEK EXPERTISE CTA -->
+  <div class="seek-cta" id="contact">
+    <div style="max-width:680px;margin:0 auto;padding:0 24px;">
+      <span style="display:inline-block;background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);font-family:'Montserrat',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px;">Seek Our Expertise</span>
+      <h2>Talk to Us About Your Outdoor Living &amp; Security Solutions</h2>
+      <p>Contact us today for more information about planning your project. Our experienced and knowledgeable team is ready to help.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="tel:2046940940" class="btn-primary">Call 204-694-0940</a>
+        <a href="mailto:info@prairieshutter.ca" style="display:inline-block;border:2px solid rgba(255,255,255,0.4);color:var(--white);padding:12px 26px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:0.88rem;font-weight:600;text-decoration:none;transition:border-color 0.2s,background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background=''">Email Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Prairie <span>Shutter</span> &amp; Shade</a>
+        <p>A family-owned and operated company providing Manitoba and Northwest Ontario with outdoor living and security solutions since 2009.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="gallery.html">Project Gallery</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact &amp; Hours</h4>
+        <div class="footer-contact">
+          <strong>Winnipeg, MB</strong><br/>
+          <a href="tel:2046940940">204-694-0940</a><br/>
+          <a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a><br/><br/>
+          <strong>Hours</strong><br/>
+          Mon – Fri: 8:00 AM – 6:00 PM<br/>
+          Saturday: By Appointment<br/>
+          Sunday: Closed<br/>
+          <small style="color:rgba(255,255,255,0.4);font-size:0.75rem;">Office Hours by Appointment Only</small>
+        </div>
+      </div>
+      <div>
+        <h4>Service Area</h4>
+        <div class="area-list">
+          <div class="area-item"><div class="area-dot"></div><span>Winnipeg &amp; surrounding area<br/><small style="color:rgba(255,255,255,0.4);">East St Paul, Headingley, LaSalle</small></span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Portage la Prairie</span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Selkirk &amp; Steinbach</span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Brandon, MB</span></div>
+          <div class="area-item"><div class="area-dot"></div><span>Kenora &amp; Lake of the Woods, ON</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 Prairie Shutter &amp; Shade. All rights reserved. Winnipeg, MB.</div>
+  </footer>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: document.querySelector('.tab-nav-wrap').offsetTop - 73, behavior: 'smooth' });
+    }
+  </script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

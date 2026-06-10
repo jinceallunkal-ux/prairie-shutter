@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Prairie Shutter & Shade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #2d5a3d; --green-light: #3d7a54; --green-dark: #1e3d2a;
+      --gold: #c9a84c; --gold-light: #e0c06a; --cream: #f8f5f0;
+      --white: #ffffff; --gray-light: #f4f4f4; --gray: #6b7280;
+      --gray-dark: #374151; --text: #1f2937;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    /* TOP BAR */
+    .top-bar { background: var(--green-dark); color: #d1fae5; font-size: 0.82rem; padding: 8px 0; }
+    .top-bar .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .top-bar a { color: #d1fae5; text-decoration: none; }
+    .top-bar a:hover { color: var(--gold-light); }
+    .top-bar .contact-links { display: flex; gap: 20px; }
+    .top-bar .contact-links span { display: flex; align-items: center; gap: 6px; }
+
+    /* NAV */
+    nav { background: var(--white); box-shadow: 0 2px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 72px; }
+    .logo { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--green-dark); text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.2; }
+    .logo-icon { width: 42px; height: 42px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .logo-icon svg { width: 26px; height: 26px; fill: var(--white); }
+    .logo span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--gray-dark); text-decoration: none; padding: 8px 10px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s, background 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); background: #f0f7f2; }
+    .nav-links .cta-btn { background: var(--gold); color: var(--green-dark); padding: 9px 16px; border-radius: 6px; margin-left: 6px; font-weight: 700; transition: background 0.2s; }
+    .nav-links .cta-btn:hover { background: var(--gold-light); color: var(--green-dark); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); border-radius: 2px; }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #4a8c60 100%); padding: 70px 24px; text-align: center; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; font-size: 0.8rem; color: rgba(255,255,255,0.65); position: relative; }
+    .breadcrumb a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--gold-light); }
+    .breadcrumb span { color: var(--gold-light); }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--white); position: relative; margin-bottom: 14px; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.8); max-width: 560px; margin: 0 auto; line-height: 1.7; position: relative; }
+
+    /* CATEGORY FILTER */
+    .filter-bar { background: var(--white); border-bottom: 1px solid #e5e7eb; padding: 18px 0; position: sticky; top: 72px; z-index: 100; }
+    .filter-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-label { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em; margin-right: 4px; }
+    .filter-btn { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 600; padding: 6px 16px; border-radius: 20px; border: 2px solid #e5e7eb; background: var(--white); color: var(--gray-dark); cursor: pointer; transition: all 0.2s; letter-spacing: 0.04em; }
+    .filter-btn:hover { border-color: var(--green); color: var(--green); }
+    .filter-btn.active { background: var(--green); border-color: var(--green); color: var(--white); }
+
+    /* FEATURED POST */
+    .featured-section { padding: 60px 0 0; background: var(--gray-light); }
+    .featured-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+    .featured-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
+    .featured-img { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, #4a8c60 100%); min-height: 360px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .featured-img::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .featured-img svg { width: 90px; height: 90px; opacity: 0.3; position: relative; z-index: 1; }
+    .featured-img .feat-badge { position: absolute; top: 20px; left: 20px; background: var(--gold); color: var(--green-dark); font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; z-index: 2; }
+    .featured-body { padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; }
+    .post-category { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); background: #f0f7f2; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+    .featured-body h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; color: var(--green-dark); line-height: 1.25; margin-bottom: 14px; }
+    .featured-body p { font-size: 0.95rem; color: var(--gray); line-height: 1.75; margin-bottom: 24px; }
+    .post-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .meta-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--gray); }
+    .meta-item svg { width: 14px; height: 14px; stroke: var(--gray); fill: none; stroke-width: 2; }
+    .btn-green { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: var(--white); padding: 11px 24px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; transition: background 0.2s; cursor: pointer; border: none; }
+    .btn-green:hover { background: var(--green-light); }
+    .btn-green svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* BLOG GRID */
+    .blog-section { padding: 60px 0 80px; background: var(--gray-light); }
+    .blog-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+    .blog-card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(0,0,0,0.12); }
+    .blog-card[data-cat].hidden { display: none; }
+    .card-img { height: 180px; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
+    .card-img svg { width: 56px; height: 56px; opacity: 0.35; }
+    .card-img .cat-pill { position: absolute; bottom: 12px; left: 14px; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 12px; background: rgba(255,255,255,0.9); color: var(--green-dark); }
+    .card-body { padding: 24px 22px; display: flex; flex-direction: column; flex: 1; }
+    .card-body h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; color: var(--green-dark); line-height: 1.35; margin-bottom: 10px; }
+    .card-body p { font-size: 0.85rem; color: var(--gray); line-height: 1.65; flex: 1; margin-bottom: 18px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+    .card-author { display: flex; align-items: center; gap: 8px; }
+    .author-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--white); }
+    .author-info .name { font-family: 'Montserrat', sans-serif; font-size: 0.74rem; font-weight: 700; color: var(--green-dark); }
+    .author-info .date { font-size: 0.7rem; color: var(--gray); }
+    .read-link { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 4px; transition: gap 0.2s; cursor: pointer; background: none; border: none; padding: 0; }
+    .read-link:hover { gap: 8px; }
+    .read-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+    /* NO RESULTS */
+    .no-results { text-align: center; padding: 60px 20px; display: none; }
+    .no-results.show { display: block; }
+    .no-results p { color: var(--gray); font-size: 0.95rem; }
+
+    /* NEWSLETTER */
+    .newsletter-section { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%); padding: 70px 0; }
+    .newsletter-inner { max-width: 580px; margin: 0 auto; padding: 0 24px; text-align: center; }
+    .newsletter-inner .section-label { color: var(--gold-light); }
+    .newsletter-inner h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .newsletter-inner p { font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 28px; }
+    .newsletter-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; }
+    .newsletter-form input { flex: 1; padding: 13px 18px; border: none; border-radius: 8px; font-family: 'Open Sans', sans-serif; font-size: 0.9rem; outline: none; }
+    .newsletter-form button { background: var(--gold); color: var(--green-dark); border: none; padding: 13px 22px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    .newsletter-form button:hover { background: var(--gold-light); }
+    .newsletter-note { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 12px; }
+
+    /* FOOTER */
+    footer { background: #0f2318; color: rgba(255,255,255,0.75); padding: 60px 0 0; }
+    .footer-grid { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand .logo { margin-bottom: 16px; color: var(--white); }
+    .footer-brand .logo span { color: var(--gold-light); }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+    footer h4 { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--gold-light); }
+    .footer-contact-f { font-size: 0.87rem; line-height: 1.9; color: rgba(255,255,255,0.65); }
+    .footer-contact-f a { color: rgba(255,255,255,0.65); text-decoration: none; }
+    .footer-contact-f a:hover { color: var(--gold-light); }
+    .footer-contact-f strong { color: rgba(255,255,255,0.9); }
+    .f-area-list { display: flex; flex-direction: column; gap: 6px; }
+    .f-area-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; }
+    .f-area-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding: 20px 24px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+    /* ARTICLE MODAL */
+    #article-overlay {
+      position: fixed; inset: 0; z-index: 9990;
+      background: rgba(15, 35, 24, 0.75);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 40px 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+      overflow-y: auto;
+    }
+    #article-overlay.open { opacity: 1; pointer-events: all; }
+    #article-modal {
+      background: var(--white); border-radius: 20px;
+      max-width: 760px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+    #article-overlay.open #article-modal { transform: none; }
+    .modal-header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      padding: 36px 40px 28px;
+      position: relative;
+    }
+    .modal-header .modal-cat {
+      font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 10px; display: block;
+    }
+    .modal-header h2 {
+      font-family: 'Montserrat', sans-serif; font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 800; color: var(--white); line-height: 1.25;
+    }
+    .modal-header .modal-meta {
+      display: flex; gap: 20px; margin-top: 14px; flex-wrap: wrap;
+    }
+    .modal-header .modal-meta span {
+      font-size: 0.8rem; color: rgba(255,255,255,0.65);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px;
+      background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+      width: 36px; height: 36px; cursor: pointer; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.28); }
+    .modal-body {
+      padding: 36px 40px 44px;
+      font-size: 0.95rem; line-height: 1.85; color: var(--gray-dark);
+    }
+    .modal-body h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700;
+      color: var(--green-dark); margin: 28px 0 10px;
+    }
+    .modal-body h3:first-child { margin-top: 0; }
+    .modal-body p { margin-bottom: 16px; }
+    .modal-body ul, .modal-body ol {
+      padding-left: 22px; margin-bottom: 16px; display: grid; gap: 8px;
+    }
+    .modal-body li { line-height: 1.7; }
+    .modal-body .cta-box {
+      background: #f0f7f2; border-left: 4px solid var(--green);
+      padding: 20px 24px; border-radius: 0 10px 10px 0;
+      margin-top: 28px;
+    }
+    .modal-body .cta-box p { margin: 0 0 12px; font-weight: 600; color: var(--green-dark); }
+    .modal-body .cta-box a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green); color: var(--white);
+      padding: 10px 20px; border-radius: 7px;
+      font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .modal-body .cta-box a:hover { background: var(--green-light); }
+
+    @media (max-width: 1024px) { .featured-card { grid-template-columns: 1fr; } .featured-img { min-height: 240px; } .blog-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) {
+      .top-bar .inner { justify-content: center; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.1); padding: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links .cta-btn { margin-left: 0; }
+      .hamburger { display: flex; }
+      .featured-body { padding: 28px 24px; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .modal-header { padding: 28px 24px 22px; }
+      .modal-body { padding: 28px 24px 36px; }
+      #article-overlay { padding: 20px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="inner">
+      <div class="contact-links">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.4 2.84l3-.02a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.55-.55a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg><a href="tel:2046940940">204-694-0940</a></span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a></span>
+      </div>
+      <span>Manitoba's Trusted Outdoor Living Experts Since 2009</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        Prairie <span>Shutter</span> &amp; Shade
+      </a>
+      <button class="hamburger" onclick="this.parentElement.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html" class="cta-btn">Plan My Project</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Blog</span>
+    </div>
+    <h1>Tips, Trends &amp; Project Stories</h1>
+    <p>Advice on outdoor living, product spotlights, and inspiration from our team at Prairie Shutter &amp; Shade.</p>
+  </div>
+
+  <!-- CATEGORY FILTER -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn active" data-filter="all">All Posts</button>
+      <button class="filter-btn" data-filter="tips">Maintenance &amp; Tips</button>
+      <button class="filter-btn" data-filter="product">Product Spotlight</button>
+      <button class="filter-btn" data-filter="project">Project Stories</button>
+      <button class="filter-btn" data-filter="guide">Buyer's Guide</button>
+      <button class="filter-btn" data-filter="security">Security</button>
+    </div>
+  </div>
+
+  <!-- FEATURED POST -->
+  <section class="featured-section">
+    <div class="featured-inner">
+      <span class="section-label">Featured Post</span>
+      <div class="featured-card">
+        <div class="featured-img">
+          <span class="feat-badge">Featured</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="featured-body">
+          <span class="post-category">Maintenance &amp; Tips</span>
+          <h2>How to Winterize Your Awnings &amp; Screens Before the Cold Hits</h2>
+          <div class="post-meta">
+            <span class="meta-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> November 4, 2024</span>
+            <span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          </div>
+          <p>Manitoba winters are no joke. With temperatures regularly dipping below –30°C, preparing your exterior awnings, retractable screens, and patio shades before freeze-up can add years to their lifespan. Our team shares the exact steps we walk our customers through every fall.</p>
+          <button class="btn-green read-article" data-article="winterize-awnings">Read Full Article <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG GRID -->
+  <section class="blog-section">
+    <div class="blog-inner">
+      <span class="section-label">All Articles</span>
+      <div class="blog-grid" id="blog-grid">
+
+        <!-- Post 1 -->
+        <article class="blog-card" data-cat="product">
+          <div class="card-img" style="background: linear-gradient(135deg, #3b5c8a, #4a7ab5);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span class="cat-pill">Product Spotlight</span>
+          </div>
+          <div class="card-body">
+            <h3>Why Retractable Screens Are Manitoba's Best Kept Summer Secret</h3>
+            <p>Turn your deck or patio into a bug-free oasis without blocking the breeze. Retractable screens vanish when you don't need them — here's what makes them so popular in Winnipeg.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Oct 14, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="retractable-screens">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="blog-card" data-cat="project">
+          <div class="card-img" style="background: linear-gradient(135deg, var(--green-dark), #4a8c60);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span class="cat-pill">Project Story</span>
+          </div>
+          <div class="card-body">
+            <h3>Project Spotlight: Louvered Roof Transforms Headingley Patio</h3>
+            <p>What started as an underused concrete pad became a four-season outdoor room. We walk through the full louvered roof installation for a family in Headingley, MB — from site visit to final reveal.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Sep 22, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="louvered-roof-headingley">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="blog-card" data-cat="guide">
+          <div class="card-img" style="background: linear-gradient(135deg, #6b4226, #9a6240);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="cat-pill">Buyer's Guide</span>
+          </div>
+          <div class="card-body">
+            <h3>Retractable Awning vs. Fixed Canopy: Which Is Right for You?</h3>
+            <p>Both offer great shade — but they serve different needs. We break down the key differences in cost, flexibility, weather resistance, and aesthetics to help you decide.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Aug 8, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="awning-vs-canopy">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="blog-card" data-cat="security">
+          <div class="card-img" style="background: linear-gradient(135deg, #2e2e4a, #4a4a7a);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="cat-pill">Security</span>
+          </div>
+          <div class="card-body">
+            <h3>How Roll Shutters Can Dramatically Improve Your Home Security</h3>
+            <p>Roll shutters do more than block light — they're a proven deterrent against break-ins, vandalism, and severe weather. Learn what to look for when choosing shutters for your home.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Jul 17, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="roll-shutters-security">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 5 -->
+        <article class="blog-card" data-cat="product">
+          <div class="card-img" style="background: linear-gradient(135deg, #1a4a5c, #2a7a8a);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 22V2M2 12h20"/><circle cx="12" cy="12" r="4"/></svg>
+            <span class="cat-pill">Product Spotlight</span>
+          </div>
+          <div class="card-body">
+            <h3>The Benefits of Solar Screens: Block Heat Without Losing Your View</h3>
+            <p>Solar screens can reject up to 90% of solar heat while still letting you see outside. Here's how they compare to traditional blinds and why Winnipeg homeowners love them.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Jun 3, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="solar-screens">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 6 -->
+        <article class="blog-card" data-cat="project">
+          <div class="card-img" style="background: linear-gradient(135deg, #5c3a1e, #8a5a30);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span class="cat-pill">Project Story</span>
+          </div>
+          <div class="card-body">
+            <h3>Customer Story: Screen Room Transformation in East St Paul</h3>
+            <p>A family wanted to enjoy their backyard without the mosquitoes. We installed a full fixed screen room enclosure — see the before, after, and what the homeowners had to say.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">May 20, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="screen-room-east-st-paul">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 7 -->
+        <article class="blog-card" data-cat="guide">
+          <div class="card-img" style="background: linear-gradient(135deg, #3d4a1e, #6a8a30);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M2 20h20M4 20V10l8-8 8 8v10"/></svg>
+            <span class="cat-pill">Buyer's Guide</span>
+          </div>
+          <div class="card-body">
+            <h3>Understanding Fabric &amp; Material Grades for Exterior Shades</h3>
+            <p>Not all shade fabric is created equal. Openness factor, UV protection, and material weight all affect performance and longevity. Here's what each rating means for your project.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Apr 11, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="fabric-material-grades">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 8 -->
+        <article class="blog-card" data-cat="tips">
+          <div class="card-img" style="background: linear-gradient(135deg, #1e3d2a, #3d7a54);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span class="cat-pill">Maintenance &amp; Tips</span>
+          </div>
+          <div class="card-body">
+            <h3>5 Signs It's Time to Service or Replace Your Retractable Awning</h3>
+            <p>Awnings take a beating through Manitoba summers and winters. Catch these warning signs early and you'll avoid costly repairs — or know when it's time for an upgrade.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Mar 5, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="service-replace-awning">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 9 -->
+        <article class="blog-card" data-cat="security">
+          <div class="card-img" style="background: linear-gradient(135deg, #3b3b5c, #5c5c8a);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span class="cat-pill">Security</span>
+          </div>
+          <div class="card-body">
+            <h3>Commercial Security Shutters: What Winnipeg Business Owners Should Know</h3>
+            <p>From storefronts to warehouses, security shutters protect your investment overnight. We cover the options, installation timeline, and what to ask your installer before signing off.</p>
+            <div class="card-footer">
+              <div class="card-author">
+                <div class="author-dot">PS</div>
+                <div class="author-info"><div class="name">Prairie Shutter Team</div><div class="date">Feb 19, 2024</div></div>
+              </div>
+              <button class="read-link read-article" data-article="commercial-security-shutters">Read <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="no-results" id="no-results"><p>No posts found in this category.</p></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <span class="section-label">Stay In the Loop</span>
+      <h2>Get Seasonal Tips &amp; Product News</h2>
+      <p>Join our mailing list for maintenance reminders, new product announcements, and exclusive offers for Manitoba homeowners.</p>
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">No spam. Unsubscribe any time.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Prairie <span>Shutter</span> &amp; Shade</a>
+        <p>A family-owned and operated company providing Manitoba and Northwest Ontario with outdoor living and security solutions since 2009.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="testimonials.html">Testimonials</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div><h4>Contact &amp; Hours</h4><div class="footer-contact-f"><strong>Winnipeg, MB</strong><br/><a href="tel:2046940940">204-694-0940</a><br/><a href="mailto:info@prairieshutter.ca">info@prairieshutter.ca</a><br/><br/><strong>Hours</strong><br/>Mon – Fri: 8:00 AM – 6:00 PM<br/>Saturday: By Appointment<br/>Sunday: Closed</div></div>
+      <div><h4>Service Area</h4><div class="f-area-list"><div class="f-area-item"><div class="f-area-dot"></div><span>Winnipeg &amp; surrounding area</span></div><div class="f-area-item"><div class="f-area-dot"></div><span>Portage la Prairie, Selkirk, Steinbach, Brandon</span></div><div class="f-area-item"><div class="f-area-dot"></div><span>Kenora &amp; Lake of the Woods, ON</span></div></div></div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 Prairie Shutter &amp; Shade. All rights reserved.</div>
+  </footer>
+
+  <!-- ARTICLE MODAL -->
+  <div id="article-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="article-modal">
+      <div class="modal-header">
+        <button class="modal-close" id="modal-close-btn" aria-label="Close article">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="modal-cat" id="modal-cat"></span>
+        <h2 id="modal-title"></h2>
+        <div class="modal-meta" id="modal-meta"></div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ── CATEGORY FILTER ─────────────────────────────────────── */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.blog-card');
+    const noResults = document.getElementById('no-results');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let visible = 0;
+        cards.forEach(card => {
+          const show = filter === 'all' || card.dataset.cat === filter;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        noResults.classList.toggle('show', visible === 0);
+      });
+    });
+
+    /* ── NEWSLETTER ──────────────────────────────────────────── */
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Subscribed!';
+      btn.style.background = '#3d7a54';
+      e.target.querySelector('input').value = '';
+      setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; }, 3000);
+    }
+
+    /* ── ARTICLE DATA ────────────────────────────────────────── */
+    const articles = {
+      'winterize-awnings': {
+        cat: 'Maintenance & Tips',
+        title: 'How to Winterize Your Awnings & Screens Before the Cold Hits',
+        date: 'November 4, 2024',
+        read: '5 min read',
+        body: `
+          <p>Manitoba winters are no joke. With temperatures regularly dipping below –30°C, preparing your exterior awnings, retractable screens, and patio shades before freeze-up isn't just good practice — it can add years to their lifespan and save you hundreds in avoidable repairs.</p>
+          <p>Our team at Prairie Shutter & Shade has been winterizing awnings across Winnipeg for over 15 years. Here's exactly what we walk every customer through each fall.</p>
+          <h3>Step 1: Clean the Fabric Thoroughly</h3>
+          <p>Before storing or retracting for winter, give the fabric a proper clean. Use a soft-bristle brush and a mild soap solution (dish soap works well) to remove dust, bird droppings, pollen, and any organic material that could lead to mold during storage. Rinse well with low-pressure water and let it dry completely — never retract wet fabric.</p>
+          <h3>Step 2: Inspect for Tears, Fraying, or Mildew</h3>
+          <p>While the fabric is clean and spread out, look for small tears, fraying seams, and any discolouration that could indicate mildew. Small issues are inexpensive to repair now; ignored, they become expensive replacements in spring.</p>
+          <h3>Step 3: Lubricate Moving Parts</h3>
+          <p>Hinges, pivot points, and the roller tube mechanism should be lubricated with a silicone-based spray (avoid petroleum-based lubricants, which degrade rubber seals). For motorized awnings, refer to the motor manufacturer's guide — most motors are sealed and self-lubricating.</p>
+          <h3>Step 4: Retract Fully and Secure</h3>
+          <p>Retractable awnings should be fully retracted for winter. Make sure the locking mechanism engages securely. In high-wind areas, add a secondary bungee strap or lock to prevent the awning from unrolling during strong gusts.</p>
+          <h3>Step 5: Remove or Cover Freestanding Pieces</h3>
+          <p>Freestanding patio shades, umbrella-style covers, and detachable side panels should be removed entirely and stored indoors or in a dry outbuilding. Water trapped in folded fabric during freeze-thaw cycles is the number one cause of premature fabric failure.</p>
+          <h3>Schedule a Professional Inspection</h3>
+          <p>Even well-maintained awnings benefit from a professional inspection every 2–3 years. We check motor torque, frame alignment, and fabric tension — things that are easy to miss until they become a problem mid-summer.</p>
+          <div class="cta-box">
+            <p>Need help winterizing your awnings or screens? Our team serves Winnipeg and the surrounding area.</p>
+            <a href="contact.html">Book a Service Visit →</a>
+          </div>`
+      },
+      'retractable-screens': {
+        cat: 'Product Spotlight',
+        title: 'Why Retractable Screens Are Manitoba\'s Best Kept Summer Secret',
+        date: 'October 14, 2024',
+        read: '4 min read',
+        body: `
+          <p>Ask any Winnipeg homeowner what ruins an evening on the deck and the answer is almost always the same: mosquitoes. Manitoba's summer bug season is legendary — and retractable screens have quietly become one of our most requested products.</p>
+          <h3>What Is a Retractable Screen?</h3>
+          <p>A retractable screen system mounts to your door frame, window frame, or patio opening. When not in use, it disappears into a slim cassette housing — no bulky frame, no blocked view, no ruined aesthetic. Pull it across when you need it, retract when you don't.</p>
+          <h3>Manual vs. Motorized</h3>
+          <p>Manual retractable screens are operated by hand and are ideal for single doors, windows, and smaller patio openings. Motorized systems — controlled by a remote or wall switch — are popular for larger openings (8 feet and wider) or for homeowners who want the convenience of one-touch operation.</p>
+          <h3>The Key Benefits</h3>
+          <ul>
+            <li><strong>Bug-free airflow:</strong> Full cross-breeze without the bugs — no more choosing between fresh air and comfort.</li>
+            <li><strong>Invisible when not in use:</strong> The screen retracts completely, preserving your view and your home's curb appeal.</li>
+            <li><strong>Works on almost any opening:</strong> Doors, windows, garage openings, large patio spans — retractable screens are highly versatile.</li>
+            <li><strong>Low maintenance:</strong> The screen fabric is easy to clean and the cassette housing protects it from UV and weather when retracted.</li>
+          </ul>
+          <h3>Popular Applications in Winnipeg</h3>
+          <p>We install retractable screens most often on back patio doors, front screen doors, garage entrances (for workshops or hobbyists who want bug-free airflow), and large patio openings on decks and verandas. They're equally popular in new builds and older homes adding a feature upgrade.</p>
+          <div class="cta-box">
+            <p>Interested in a retractable screen for your home? We offer free in-home measurements and estimates across Winnipeg and the surrounding area.</p>
+            <a href="contact.html">Get a Free Quote →</a>
+          </div>`
+      },
+      'louvered-roof-headingley': {
+        cat: 'Project Story',
+        title: 'Project Spotlight: Louvered Roof Transforms Headingley Patio',
+        date: 'September 22, 2024',
+        read: '4 min read',
+        body: `
+          <p>When we first visited the Kowalski family's property in Headingley last spring, their backyard patio was technically there — but barely used. A plain concrete pad, no overhead protection, and Manitoba's unpredictable weather meant it sat empty most of the season.</p>
+          <h3>The Problem</h3>
+          <p>The family loved the idea of outdoor entertaining, but the patio was exposed to direct sun in the afternoon and completely unusable in light rain. They wanted something that felt like a proper outdoor room — not just a slab with patio furniture.</p>
+          <h3>The Solution: Adjustable Louvered Roof</h3>
+          <p>After a consultation visit, we recommended an adjustable louvered roof system spanning 14 × 18 feet. Unlike a fixed pergola or solid roof, louvered roofs have motorized aluminum slats that rotate from fully open (letting in sunlight and breeze) to fully closed (providing complete rain protection).</p>
+          <p>The family chose a powder-coated finish in a warm charcoal grey that complemented their existing landscaping. We also added integrated LED lighting along the beam channel — so the space works beautifully after dark.</p>
+          <h3>The Installation</h3>
+          <p>Our crew completed the installation over two days. Day one: footings and post installation, anchored to the existing concrete pad. Day two: beam assembly, louvre fitting, motor wiring, and lighting integration. By late afternoon on day two, the family was sitting under it with a cold drink while a light rain fell outside the covered zone.</p>
+          <h3>The Result</h3>
+          <p>The Kowalski family now uses their patio from May through October — hosting family dinners, morning coffees, and late-evening gatherings that wouldn't have happened before. Their words: <em>"We wish we'd done this five years ago. It genuinely changed how we use our yard."</em></p>
+          <div class="cta-box">
+            <p>Thinking about transforming your patio or deck with a louvered roof? We'd love to visit your space and talk through the options.</p>
+            <a href="contact.html">Request a Consultation →</a>
+          </div>`
+      },
+      'awning-vs-canopy': {
+        cat: 'Buyer\'s Guide',
+        title: 'Retractable Awning vs. Fixed Canopy: Which Is Right for You?',
+        date: 'August 8, 2024',
+        read: '5 min read',
+        body: `
+          <p>Both retractable awnings and fixed canopies solve the same core problem — shade and weather protection for your outdoor space. But they serve different lifestyles, budgets, and architectural situations. Here's how to think through the decision.</p>
+          <h3>Retractable Awnings</h3>
+          <p>A retractable awning extends and retracts on demand, typically via a hand crank or motor. When retracted, it sits flush against the wall and is fully out of sight.</p>
+          <ul>
+            <li><strong>Best for:</strong> Homeowners who want flexibility — full sun some days, full shade on others.</li>
+            <li><strong>Weather use:</strong> Most retractable awnings should be retracted in heavy rain or winds above 30–40 km/h. Many motorized models include wind sensors that retract automatically.</li>
+            <li><strong>Lifespan:</strong> 8–15 years with proper care and winter retraction.</li>
+            <li><strong>Cost:</strong> Generally lower upfront than a fixed structure.</li>
+          </ul>
+          <h3>Fixed Canopies</h3>
+          <p>A fixed canopy is a permanent structure — a solid or fabric roof attached to the home and supported by posts or wall brackets. It stays in place year-round.</p>
+          <ul>
+            <li><strong>Best for:</strong> Homeowners who want a permanent outdoor room feel and don't need the flexibility of opening the sky.</li>
+            <li><strong>Weather use:</strong> Designed for continuous exposure. Many fixed canopies handle moderate rain and snow loads without issue.</li>
+            <li><strong>Lifespan:</strong> 20+ years for quality aluminum and polycarbonate systems.</li>
+            <li><strong>Cost:</strong> Higher upfront, but permanent value addition to the property.</li>
+          </ul>
+          <h3>Key Questions to Ask Yourself</h3>
+          <ul>
+            <li>Do I want to open the space to full sun sometimes, or do I always want overhead coverage?</li>
+            <li>How much of the year will I use this space? (Year-round use favours fixed.)</li>
+            <li>Is the wall/structure strong enough to support a retractable, or do I need a freestanding solution?</li>
+            <li>What is my budget — one-time versus long-term value?</li>
+          </ul>
+          <p>In our experience, most Winnipeg homeowners who entertain frequently end up preferring fixed canopies or louvered roofs — the "always ready" factor is a game-changer. Retractable awnings are perfect for homeowners who use their space more casually and value the open-sky option.</p>
+          <div class="cta-box">
+            <p>Still unsure which is right for your space? Book a free in-home consultation and we'll walk you through the options with your actual measurements and layout.</p>
+            <a href="contact.html">Book a Free Consultation →</a>
+          </div>`
+      },
+      'roll-shutters-security': {
+        cat: 'Security',
+        title: 'How Roll Shutters Can Dramatically Improve Your Home Security',
+        date: 'July 17, 2024',
+        read: '5 min read',
+        body: `
+          <p>Most homeowners think of roll shutters primarily as a sun or privacy solution. But security is where they really earn their keep — and more Winnipeg homeowners are discovering this every year.</p>
+          <h3>The Physical Deterrent Effect</h3>
+          <p>A closed roll shutter sends a clear message: this opening is not accessible. Unlike a standard window lock or even reinforced glass, a closed aluminum roll shutter is a physical barrier that resists forced entry. Studies show that burglars consistently avoid properties with visible physical security barriers — the time and noise required to defeat a roll shutter makes most properties simply not worth the risk.</p>
+          <h3>Impact and Storm Protection</h3>
+          <p>Manitoba's hail season is brutal. A high-quality roll shutter protects windows from hail impact, flying debris in high winds, and in extreme cases, attempted vandalism. This dual function — security and weather protection — is a key reason they're popular in both residential and commercial applications.</p>
+          <h3>Privacy Without Blackout</h3>
+          <p>Many of our residential roll shutters feature perforated slats that maintain some visibility from inside while completely blocking the view from outside. So you can have your lights on in the evening without putting yourself on display.</p>
+          <h3>Insurance Benefits</h3>
+          <p>Several home insurance providers offer premium discounts for homes with certified security shutters. It's worth calling your insurer before installation — the savings can meaningfully offset the purchase cost over time.</p>
+          <h3>What to Look for When Choosing Shutters</h3>
+          <ul>
+            <li><strong>Slat gauge:</strong> Thicker slats (1.5mm+) provide significantly better impact resistance.</li>
+            <li><strong>Locking mechanism:</strong> Look for multi-point locking, not just end-stop locking.</li>
+            <li><strong>Motor quality:</strong> For motorized shutters, choose a motor with a manual override — essential if power goes out.</li>
+            <li><strong>Guide rail fit:</strong> Tight-fitting guide rails prevent the shutter from being lifted or pried from the sides.</li>
+          </ul>
+          <div class="cta-box">
+            <p>Ready to add roll shutters to your home or business? We supply and install across Winnipeg and surrounding communities.</p>
+            <a href="contact.html">Get a Security Assessment →</a>
+          </div>`
+      },
+      'solar-screens': {
+        cat: 'Product Spotlight',
+        title: 'The Benefits of Solar Screens: Block Heat Without Losing Your View',
+        date: 'June 3, 2024',
+        read: '4 min read',
+        body: `
+          <p>If your south- or west-facing rooms get blazing hot in the afternoon, you've probably tried blinds, curtains, or tinted film — and found that each one trades your view for the shade. Solar screens are different. They block heat and glare while preserving your outward view completely.</p>
+          <h3>How Solar Screens Work</h3>
+          <p>Solar screens are made from a specially woven mesh fabric stretched across a frame, installed on the exterior of your window. The open weave blocks solar radiation before it even hits the glass, which is far more effective than interior blinds that let heat in and then trap it.</p>
+          <h3>Heat Rejection</h3>
+          <p>Depending on the fabric's openness factor, solar screens can reject 65–90% of solar heat gain. This directly reduces the load on your air conditioning and can lower cooling energy bills by a meaningful amount — especially in rooms that get prolonged afternoon sun.</p>
+          <h3>UV Protection</h3>
+          <p>Even the most open solar screen fabrics block 95–99% of UV rays. This protects your furniture, flooring, and artwork from fading — a hidden cost of sun exposure that most homeowners only notice after the damage is done.</p>
+          <h3>Glare Reduction</h3>
+          <p>The same mesh that blocks heat diffuses direct glare from the sun. Rooms with solar screens installed are noticeably more comfortable for screen use — TVs, monitors, and phones become usable even in direct sun.</p>
+          <h3>Maintaining Your View</h3>
+          <p>The key difference from blackout blinds or heavy curtains: you can still see clearly through a solar screen from inside, especially in low-openness (3–5%) fabrics. The effect is similar to wearing lightly tinted sunglasses — you see the world slightly darker, but the view is fully preserved.</p>
+          <h3>Solar Screens vs. Interior Blinds</h3>
+          <p>Interior blinds block heat after it's already in the room. Solar screens stop it at the source — the window surface — before the glass even heats up. This is a fundamental efficiency advantage that interior treatments can't match.</p>
+          <div class="cta-box">
+            <p>Interested in solar screens for your home? We offer free measurements and will bring fabric samples so you can choose the right openness level for your light conditions.</p>
+            <a href="contact.html">Book a Free Estimate →</a>
+          </div>`
+      },
+      'screen-room-east-st-paul': {
+        cat: 'Project Story',
+        title: 'Customer Story: Screen Room Transformation in East St Paul',
+        date: 'May 20, 2024',
+        read: '4 min read',
+        body: `
+          <p>The Thiessen family in East St Paul had everything they needed for great summer evenings outdoors — a beautiful backyard, a generous deck, and a gas fire table they'd bought two summers ago. What they didn't have was the ability to actually use any of it without spending the evening fighting mosquitoes.</p>
+          <h3>The Situation Before</h3>
+          <p>"We basically stopped using the deck by July," homeowner Karen Thiessen told us. "Manitoba mosquitoes are relentless from dusk onward — we were spending evenings inside looking out at the yard we'd invested in." They'd tried citronella candles and bug zappers with limited success and were looking for a real solution.</p>
+          <h3>What We Installed</h3>
+          <p>After a site visit, we recommended a fixed screen room enclosure spanning the full width of their existing deck — approximately 22 feet wide by 14 feet deep. The enclosure used a powder-coated aluminum frame in white, fitted with fiberglass insect screening on three sides and a solid polycarbonate panel roof.</p>
+          <p>We incorporated a hinged screened door at the stair access point and a secondary screen door from the house. The entire installation took three days.</p>
+          <h3>The Result</h3>
+          <p>Karen's words: <em>"The first evening after it was done, we sat outside until 10:30. Not a single mosquito. The fire was going, we had dinner outside — it felt like a completely different property. My kids now spend hours out there that they would've spent inside."</em></p>
+          <p>The polycarbonate roof lets natural light through while blocking rain, and the frame is designed for year-round installation — though in Winnipeg, the family does add a clear vinyl winter curtain to make it usable well into autumn.</p>
+          <div class="cta-box">
+            <p>Want a bug-free outdoor space like this? We'd love to assess your deck and walk you through the screen room options that would work for your layout.</p>
+            <a href="contact.html">Book a Consultation →</a>
+          </div>`
+      },
+      'fabric-material-grades': {
+        cat: 'Buyer\'s Guide',
+        title: 'Understanding Fabric & Material Grades for Exterior Shades',
+        date: 'April 11, 2024',
+        read: '6 min read',
+        body: `
+          <p>When you're choosing an exterior shade — whether it's a retractable awning, a roller shade, or a solar screen — the fabric grade matters as much as the hardware. Here's what the key ratings mean and how to use them to choose wisely.</p>
+          <h3>Openness Factor</h3>
+          <p>The openness factor describes what percentage of the fabric surface is open weave versus solid. It's expressed as a percentage — a 3% openness fabric has very small gaps, while a 10% fabric has larger gaps.</p>
+          <ul>
+            <li><strong>1–3% openness:</strong> Maximum solar control. Excellent heat and UV blocking, very limited view-through from inside or outside. Best for rooms needing strong glare control.</li>
+            <li><strong>5% openness:</strong> The most popular choice. Good solar control, clear view from inside while maintaining privacy from outside during daylight hours.</li>
+            <li><strong>10–14% openness:</strong> More open feel, better airflow, but less heat blocking. Great for breezy patio shades where air movement is more important than maximum solar control.</li>
+          </ul>
+          <h3>UV Protection Rating</h3>
+          <p>Most exterior shade fabrics are rated for UV protection. Look for fabrics that block 95% or more of UV radiation — this protects both the interior of your home (furniture, flooring) and people sitting near the window. Quality exterior fabrics typically rate 97–99% UV block regardless of openness factor.</p>
+          <h3>Material Types</h3>
+          <ul>
+            <li><strong>PVC-coated polyester:</strong> The industry standard for exterior awnings. Durable, water-resistant, easy to clean. Available in hundreds of colours and patterns.</li>
+            <li><strong>Acrylic:</strong> Premium outdoor fabric (Sunbrella is the most recognized brand). Fade-resistant, breathable, excellent UV stability. Higher cost but exceptional longevity — often 10+ years in full sun exposure.</li>
+            <li><strong>Fiberglass mesh:</strong> Standard for solar screens and roller shades. Dimensionally stable (doesn't stretch), excellent solar performance, and easy to see through.</li>
+            <li><strong>Polyester mesh:</strong> Softer and lighter than fiberglass. Used in interior and light-duty exterior applications.</li>
+          </ul>
+          <h3>Weight and Thickness</h3>
+          <p>Heavier fabrics (300–400 g/m²) perform better in wind and high-sun conditions. Lighter fabrics (150–200 g/m²) are appropriate for sheltered locations or interior use. For Manitoba's wind conditions, we generally recommend mid-weight fabrics (250 g/m²+) for any exposed exterior application.</p>
+          <h3>How to Choose for Your Project</h3>
+          <p>Think about the primary problem you're solving: if it's heat and glare, prioritize openness factor (3–5%) and UV rating. If it's airflow on a covered patio, choose a more open fabric (10%+). If longevity and colour retention matter most, invest in acrylic over PVC. And always choose a heavier weight for exposed, windy locations.</p>
+          <div class="cta-box">
+            <p>Not sure which fabric is right for your project? We bring samples to every free in-home consultation — so you can see and feel the difference before committing.</p>
+            <a href="contact.html">Book a Free Consultation →</a>
+          </div>`
+      },
+      'service-replace-awning': {
+        cat: 'Maintenance & Tips',
+        title: '5 Signs It\'s Time to Service or Replace Your Retractable Awning',
+        date: 'March 5, 2024',
+        read: '4 min read',
+        body: `
+          <p>Manitoba awnings go through a lot — UV exposure in summer, wind, hail, and freeze-thaw cycles in the shoulder seasons. Most retractable awnings last 8–15 years with good care, but they give plenty of warning signs before they fail. Here are five you shouldn't ignore.</p>
+          <h3>Sign 1: Fabric Tears or Holes</h3>
+          <p>Small tears, holes, or pulled seams are the most obvious sign. They start small and grow quickly — sun and wind stress the fabric around any weak point, accelerating the damage. In most cases a minor tear can be repaired; a fabric with multiple failures or large areas of damage usually warrants replacement.</p>
+          <h3>Sign 2: Significant Fading or Discolouration</h3>
+          <p>All fabric fades over time, but accelerated fading — especially uneven fading or patches of discolouration — can indicate that the UV stabilizers in the fabric are breaking down. Faded fabric is also weakened fabric, so cosmetic deterioration often signals reduced strength as well.</p>
+          <h3>Sign 3: Motor Struggling, Slow, or Noisy</h3>
+          <p>A healthy motorized awning retracts and extends smoothly and quietly. If yours is slow, jerky, grinding, or requires multiple button presses to complete the operation, the motor is struggling. Causes can include worn gearing, electrical issues, or the motor fighting misaligned arms. Early service can extend motor life significantly.</p>
+          <h3>Sign 4: Frame Bends, Wobbles, or Arms Don't Lock</h3>
+          <p>The retractable arms that support the awning under load should be rigid when the awning is extended. If an arm wobbles, bends under light load, or doesn't lock into its fully-extended position, the joint hardware or spring tension is worn. Left unaddressed, an arm failure can drop the awning suddenly — a safety hazard.</p>
+          <h3>Sign 5: Mold or Mildew Growth on the Fabric</h3>
+          <p>Dark spots or a musty smell from the fabric almost always means mold. This happens when the awning is stored wet repeatedly. Mild mildew can sometimes be treated with a diluted bleach solution and thorough drying — serious mold growth usually means the fabric needs replacement, as the fibres have been structurally compromised.</p>
+          <h3>Service vs. Replace?</h3>
+          <p>As a general rule: one issue (motor, fabric, or hardware) is often worth servicing. Multiple issues together usually favour replacement, especially if the awning is over 10 years old. A new awning on good existing hardware can sometimes be an economical middle path.</p>
+          <div class="cta-box">
+            <p>Not sure if your awning needs service or replacement? We offer assessments across Winnipeg and can give you an honest recommendation — service when it makes sense, replacement only when it doesn't.</p>
+            <a href="contact.html">Book a Service Assessment →</a>
+          </div>`
+      },
+      'commercial-security-shutters': {
+        cat: 'Security',
+        title: 'Commercial Security Shutters: What Winnipeg Business Owners Should Know',
+        date: 'February 19, 2024',
+        read: '5 min read',
+        body: `
+          <p>Every break-in at a commercial property means more than just stolen inventory — it means boarding up windows, dealing with insurance, replacing damaged frames, and reopening days later. Commercial roll shutters are one of the most cost-effective investments a business owner can make in preventing that scenario entirely.</p>
+          <h3>Types of Commercial Security Shutters</h3>
+          <ul>
+            <li><strong>Rolling steel shutters:</strong> The highest-security option. Heavy-gauge corrugated steel slats that roll into a housing box above the opening. Best for storefronts, warehouses, and any high-risk opening. Can withstand significant forced-entry attempts.</li>
+            <li><strong>Aluminum shutters:</strong> Lighter than steel, still highly effective as a deterrent. Easier to operate manually, more aesthetically refined. Popular for retail storefronts where appearance matters alongside security.</li>
+            <li><strong>Perforated shutters:</strong> Allow limited visibility and airflow through the closed shutter. Used in shopping malls, food courts, and retail environments where the business needs to be visible even when secured.</li>
+            <li><strong>Polycarbonate (clear) shutters:</strong> Full security with full visibility — ideal for display windows and jewelers who want merchandise visible 24/7 but protected from smash-and-grab.</li>
+          </ul>
+          <h3>Installation Timeline</h3>
+          <p>Most commercial shutter installations for retail storefronts take 1–2 days per opening. Warehouse installations with multiple large openings typically take 3–5 days. We work around your business hours — most installations can be completed before open or after close to minimize disruption.</p>
+          <h3>What to Ask Your Installer Before Signing Off</h3>
+          <ul>
+            <li>What is the slat gauge and what forced-entry rating does it carry?</li>
+            <li>What is the motor brand and warranty? Is there a manual override?</li>
+            <li>How is the shutter anchored — to the wall, lintel, or floor guide?</li>
+            <li>What is the maintenance schedule and who handles warranty service calls?</li>
+            <li>Is the installation code-compliant with the building and fire code for the property type?</li>
+          </ul>
+          <h3>Return on Investment</h3>
+          <p>A single prevented break-in typically more than pays for a commercial shutter installation. Beyond the direct security benefit, many commercial property insurance policies offer premium discounts for certified security shutter installations — ask your broker before installation, as the documentation requirements vary by insurer.</p>
+          <div class="cta-box">
+            <p>Ready to secure your business? We work with commercial clients across Winnipeg and can provide a site assessment and quote within 48 hours.</p>
+            <a href="contact.html">Request a Commercial Quote →</a>
+          </div>`
+      }
+    };
+
+    /* ── MODAL LOGIC ─────────────────────────────────────────── */
+    const overlay = document.getElementById('article-overlay');
+    const modalCat = document.getElementById('modal-cat');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalBody = document.getElementById('modal-body');
+
+    function openArticle(slug) {
+      const a = articles[slug];
+      if (!a) return;
+      modalCat.textContent = a.cat;
+      modalTitle.textContent = a.title;
+      modalMeta.innerHTML = `<span>📅 ${a.date}</span><span>⏱ ${a.read}</span>`;
+      modalBody.innerHTML = a.body;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      overlay.scrollTop = 0;
+    }
+
+    function closeArticle() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeArticle);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeArticle(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticle(); });
+
+    document.querySelectorAll('.read-article').forEach(btn => {
+      btn.addEventListener('click', () => openArticle(btn.dataset.article));
+    });
+  </script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
